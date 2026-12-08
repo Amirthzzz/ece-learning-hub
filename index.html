@@ -1,0 +1,698 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ECE Learning Hub</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #0b1020;
+      color: #f5f7ff;
+      line-height: 1.6;
+    }
+
+    header {
+      background: #111a32;
+      padding: 20px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-bottom: 1px solid #263454;
+    }
+
+    .logo {
+      font-size: 23px;
+      font-weight: bold;
+      color: #55d6ff;
+    }
+
+    nav a {
+      color: #dce5ff;
+      text-decoration: none;
+      margin-left: 18px;
+      font-size: 14px;
+    }
+
+    nav a:hover {
+      color: #55d6ff;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 85px 20px;
+      background: linear-gradient(135deg, #111a32, #172d50, #292052);
+    }
+
+    .hero h1 {
+      font-size: clamp(34px, 6vw, 55px);
+      margin-bottom: 15px;
+    }
+
+    .hero h1 span {
+      color: #55d6ff;
+    }
+
+    .hero p {
+      color: #c2cde5;
+      max-width: 620px;
+      margin: auto;
+    }
+
+    .hero button {
+      margin-top: 25px;
+      padding: 13px 25px;
+      background: #55d6ff;
+      color: #071426;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    section {
+      padding: 55px 8%;
+    }
+
+    .section-title {
+      font-size: 30px;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      color: #aab7d0;
+      margin-bottom: 25px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 15px;
+      margin-top: -30px;
+      padding-top: 0;
+    }
+
+    .stat-card {
+      background: #17233e;
+      padding: 22px;
+      text-align: center;
+      border-radius: 12px;
+      border: 1px solid #293b5e;
+    }
+
+    .stat-card h2 {
+      color: #55d6ff;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 25px;
+    }
+
+    input {
+      flex: 1;
+      min-width: 200px;
+      padding: 13px;
+      background: #17233e;
+      color: white;
+      border: 1px solid #405476;
+      border-radius: 8px;
+      outline: none;
+    }
+
+    .filter-btn {
+      padding: 11px 16px;
+      border: 1px solid #405476;
+      background: #17233e;
+      color: white;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: #55d6ff;
+      color: #071426;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns:
+        repeat(auto-fit, minmax(230px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: #17233e;
+      border: 1px solid #293b5e;
+      padding: 22px;
+      border-radius: 14px;
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: #55d6ff;
+    }
+
+    .card .emoji {
+      font-size: 34px;
+    }
+
+    .card h3 {
+      margin: 12px 0;
+      color: #55d6ff;
+    }
+
+    .card p {
+      color: #b6c2d9;
+      font-size: 14px;
+    }
+
+    .card details {
+      margin-top: 15px;
+      color: #dce5ff;
+      font-size: 14px;
+    }
+
+    .card summary {
+      color: #55d6ff;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .complete-btn {
+      margin-top: 15px;
+      padding: 9px 12px;
+      border: 0;
+      border-radius: 7px;
+      background: #31466b;
+      color: white;
+      cursor: pointer;
+    }
+
+    .complete-btn.done {
+      background: #176a53;
+    }
+
+    .progress-track {
+      height: 12px;
+      background: #263653;
+      border-radius: 20px;
+      overflow: hidden;
+      margin: 15px 0;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #55d6ff;
+      transition: width 0.3s;
+    }
+
+    .quiz-box {
+      background: #17233e;
+      padding: 25px;
+      border-radius: 14px;
+      border: 1px solid #293b5e;
+      max-width: 650px;
+    }
+
+    .quiz-box label {
+      display: block;
+      padding: 10px;
+      margin-top: 10px;
+      background: #243454;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .quiz-box input {
+      min-width: auto;
+      margin-right: 10px;
+    }
+
+    .action-btn {
+      padding: 11px 20px;
+      background: #55d6ff;
+      color: #071426;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 18px;
+      font-weight: bold;
+    }
+
+    #feedback {
+      margin-top: 15px;
+      color: #55d6ff;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      background: #111a32;
+      color: #aab7d0;
+    }
+
+    @media(max-width: 600px) {
+      header {
+        justify-content: center;
+      }
+
+      nav a {
+        margin: 5px;
+      }
+
+      section {
+        padding: 40px 6%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">⚡ ECE Learning Hub</div>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#learn">Learn</a>
+      <a href="#progress">Progress</a>
+      <a href="#quiz">Quiz</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero" id="home">
+      <h1>Explore the World of <span>ECE</span></h1>
+      <p>
+        Learn electronics, discover components, understand
+        circuits and test your engineering knowledge.
+        Your learning journey starts here!
+      </p>
+      <button onclick="document.getElementById('learn')
+        .scrollIntoView({behavior:'smooth'})">
+        Start Learning →
+      </button>
+    </div>
+
+    <section class="stats">
+      <div class="stat-card">
+        <h2>06</h2>
+        <p>Learning Topics</p>
+      </div>
+      <div class="stat-card">
+        <h2>06</h2>
+        <p>Core Subjects</p>
+      </div>
+      <div class="stat-card">
+        <h2>01</h2>
+        <p>Knowledge Quiz</p>
+      </div>
+    </section>
+
+    <section id="learn">
+      <h2 class="section-title">📚 Explore Learning Modules</h2>
+      <p class="subtitle">
+        Select a topic and start exploring electronics.
+      </p>
+
+      <div class="toolbar">
+        <input
+          type="text"
+          id="search"
+          placeholder="Search topics..."
+          oninput="filterCards()"
+        >
+        <button class="filter-btn active"
+          onclick="setFilter('all', this)">All</button>
+        <button class="filter-btn"
+          onclick="setFilter('basic', this)">Basics</button>
+        <button class="filter-btn"
+          onclick="setFilter('digital', this)">Digital</button>
+        <button class="filter-btn"
+          onclick="setFilter('iot', this)">IoT</button>
+      </div>
+
+      <div class="grid" id="moduleGrid">
+
+        <article class="card" data-category="basic">
+          <div class="emoji">🔌</div>
+          <h3>Basic Electronics</h3>
+          <p>Understand voltage, current, resistance and Ohm's law.</p>
+          <details>
+            <summary>Explore topic</summary>
+            <p>
+              Voltage is the electrical potential difference.
+              Current is the flow of electric charge.
+              Resistance opposes current flow.
+              Ohm's law: V = I × R.
+            </p>
+          </details>
+          <button class="complete-btn" onclick="toggleComplete(this)">
+            Mark as completed
+          </button>
+        </article>
+
+        <article class="card" data-category="basic">
+          <div class="emoji">🧩</div>
+          <h3>Electronic Components</h3>
+          <p>Discover resistors, capacitors, diodes and transistors.</p>
+          <details>
+            <summary>Explore topic</summary>
+            <p>
+              Resistor: Limits current.<br>
+              Capacitor: Stores electrical energy.<br>
+              Diode: Allows current mainly in one direction.<br>
+              Transistor: Used for switching and amplification.
+            </p>
+          </details>
+          <button class="complete-btn" onclick="toggleComplete(this)">
+            Mark as completed
+          </button>
+        </article>
+
+        <article class="card" data-category="digital">
+          <div class="emoji">💻</div>
+          <h3>Digital Electronics</h3>
+          <p>Explore binary numbers and logic gates.</p>
+          <details>
+            <summary>Explore topic</summary>
+            <p>
+              Digital systems use binary values 0 and 1.
+              AND, OR and NOT are basic logic gates.
+              They are used in digital circuits.
+            </p>
+          </details>
+          <button class="complete-btn" onclick="toggleComplete(this)">
+            Mark as completed
+          </button>
+        </article>
+
+        <article class="card" data-category="basic">
+          <div class="emoji">📡</div>
+          <h3>Communication Systems</h3>
+          <p>Learn signals, modulation and communication basics.</p>
+          <details>
+            <summary>Explore topic</summary>
+            <p>
+              Communication systems transfer information
+              from a transmitter to a receiver.
+              Signals can be analog or digital.
+            </p>
+          </details>
+          <button class="complete-btn" onclick="toggleComplete(this)">
+            Mark as completed
+          </button>
+        </article>
+
+        <article class="card" data-category="iot">
+          <div class="emoji">🌐</div>
+          <h3>Internet of Things</h3>
+          <p>Understand sensors, microcontrollers and smart devices.</p>
+          <details>
+            <summary>Explore topic</summary>
+            <p>
+              IoT connects physical devices to the internet.
+              Sensors collect information.
+              Microcontrollers process the information.
+              Devices can send data to dashboards.
+            </p>
+          </details>
+          <button class="complete-btn" onclick="toggleComplete(this)">
+            Mark as completed
+          </button>
+        </article>
+
+        <article class="card" data-category="iot">
+          <div class="emoji">⚙️</div>
+          <h3>Microcontrollers</h3>
+          <p>Explore Arduino, ESP32 and embedded systems.</p>
+          <details>
+            <summary>Explore topic</summary>
+            <p>
+              A microcontroller is a small computer
+              inside an electronic device.
+              Arduino and ESP32 are popular development boards.
+            </p>
+          </details>
+          <button class="complete-btn" onclick="toggleComplete(this)">
+            Mark as completed
+          </button>
+        </article>
+
+      </div>
+      <p id="noResults" hidden>No matching topics found.</p>
+    </section>
+
+    <section id="progress">
+      <h2 class="section-title">📈 My Learning Progress</h2>
+      <p class="subtitle">
+        Complete the modules and track your learning journey.
+      </p>
+
+      <div class="quiz-box">
+        <h3 id="progressText">0 / 6 Topics Completed</h3>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <p id="progressPercent">0% completed</p>
+      </div>
+    </section>
+
+    <section id="quiz">
+      <h2 class="section-title">🧠 Test Your Knowledge</h2>
+      <p class="subtitle">
+        Let's check what you have learned!
+      </p>
+
+      <div class="quiz-box">
+        <h3 id="question">1. What is the unit of resistance?</h3>
+
+        <label>
+          <input type="radio" name="answer" value="A">
+          Volt
+        </label>
+
+        <label>
+          <input type="radio" name="answer" value="B">
+          Ohm
+        </label>
+
+        <label>
+          <input type="radio" name="answer" value="C">
+          Ampere
+        </label>
+
+        <button class="action-btn" onclick="checkAnswer()">
+          Submit Answer
+        </button>
+
+        <p id="feedback"></p>
+
+        <button class="action-btn" onclick="nextQuestion()">
+          Next Question →
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>⚡ ECE Learning Hub</p>
+    <p>Learn Today. Innovate Tomorrow.</p>
+    <p>Created for electronics learners ❤️</p>
+  </footer>
+
+  <script>
+    // Search and category filters
+
+    let currentFilter = "all";
+
+    function setFilter(category, button) {
+      currentFilter = category;
+
+      document.querySelectorAll(".filter-btn")
+        .forEach(btn => btn.classList.remove("active"));
+
+      button.classList.add("active");
+      filterCards();
+    }
+
+    function filterCards() {
+      const search = document.getElementById("search")
+        .value.toLowerCase();
+
+      const cards = document.querySelectorAll(".card");
+      let visible = 0;
+
+      cards.forEach(card => {
+        const matchesText = card.innerText
+          .toLowerCase().includes(search);
+
+        const matchesCategory =
+          currentFilter === "all" ||
+          card.dataset.category === currentFilter;
+
+        const show = matchesText && matchesCategory;
+
+        card.style.display = show ? "block" : "none";
+
+        if (show) visible++;
+      });
+
+      document.getElementById("noResults").hidden =
+        visible !== 0;
+    }
+
+    // Learning progress
+
+    const storageKey = "eceHubCompleted";
+
+    let completed = JSON.parse(
+      localStorage.getItem(storageKey) || "[]"
+    );
+
+    const cards = document.querySelectorAll(".card");
+
+    function updateProgress() {
+      const total = cards.length;
+      const count = completed.length;
+      const percent = Math.round((count / total) * 100);
+
+      document.getElementById("progressText").innerText =
+        count + " / " + total + " Topics Completed";
+
+      document.getElementById("progressFill").style.width =
+        percent + "%";
+
+      document.getElementById("progressPercent").innerText =
+        percent + "% completed";
+    }
+
+    function refreshButtons() {
+      cards.forEach((card, index) => {
+        const btn = card.querySelector(".complete-btn");
+        const done = completed.includes(index);
+
+        btn.classList.toggle("done", done);
+        btn.innerText = done
+          ? "✓ Completed"
+          : "Mark as completed";
+      });
+
+      updateProgress();
+    }
+
+    function toggleComplete(button) {
+      const card = button.closest(".card");
+      const index = Array.from(cards).indexOf(card);
+
+      if (completed.includes(index)) {
+        completed = completed.filter(i => i !== index);
+      } else {
+        completed.push(index);
+      }
+
+      localStorage.setItem(
+        storageKey,
+        JSON.stringify(completed)
+      );
+
+      refreshButtons();
+    }
+
+    refreshButtons();
+
+    // Simple interactive quiz
+
+    const questions = [
+      {
+        q: "1. What is the unit of resistance?",
+        options: ["Volt", "Ohm", "Ampere"],
+        answer: "B",
+        explanation: "Resistance is measured in Ohms (Ω)."
+      },
+      {
+        q: "2. Which component stores electrical energy?",
+        options: ["Resistor", "Capacitor", "Diode"],
+        answer: "B",
+        explanation: "A capacitor stores energy in an electric field."
+      },
+      {
+        q: "3. Which number system uses 0 and 1?",
+        options: ["Decimal", "Binary", "Octal"],
+        answer: "B",
+        explanation: "Binary uses only two digits: 0 and 1."
+      },
+      {
+        q: "4. What is the full form of IoT?",
+        options: [
+          "Internet of Things",
+          "Input of Technology",
+          "Integration of Tools"
+        ],
+        answer: "A",
+        explanation: "IoT stands for Internet of Things."
+      }
+    ];
+
+    let questionIndex = 0;
+
+    function showQuestion() {
+      const q = questions[questionIndex];
+
+      document.getElementById("question").innerText = q.q;
+
+      document.querySelectorAll(
+        'input[name="answer"]'
+      ).forEach((radio, index) => {
+        radio.checked = false;
+        radio.parentElement.lastChild.textContent =
+          " " + q.options[index];
+      });
+
+      document.getElementById("feedback").innerText = "";
+    }
+
+    function checkAnswer() {
+      const selected = document.querySelector(
+        'input[name="answer"]:checked'
+      );
+
+      const feedback = document.getElementById("feedback");
+
+      if (!selected) {
+        feedback.innerText = "Please select an answer!";
+        return;
+      }
+
+      const q = questions[questionIndex];
+
+      if (selected.value === q.answer) {
+        feedback.innerText = "✓ Correct! " + q.explanation;
+      } else {
+        feedback.innerText = "Not quite! " + q.explanation;
+      }
+    }
+
+    function nextQuestion() {
+      questionIndex = (questionIndex + 1) % questions.length;
+      showQuestion();
+    }
+  </script>
+
+</body>
+</html>
